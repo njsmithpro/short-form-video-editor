@@ -1,16 +1,15 @@
 ---
 name: short-form-video-editor
-description: Plan and prompt AI UGC clips (Muse Video 2), then edit short-form vertical video (TikTok, Reels, Shorts, paid social ads) from a script or voiceover plus footage. Use for "edit this", "make a video from this footage", "add captions", "native TikTok text", "punch-ins", "add sound effects", "B-roll over a voiceover", "green screen me", "cut me out of the background", or "split-screen". Renders a finished 9:16 video with word-timed captions, cuts, zooms, highlights and sound effects, all on the user's own Mac.
+description: Edit short-form vertical video (TikTok, Reels, Shorts, paid social ads) from a script or voiceover plus footage. Use for "edit this", "make a video from this footage", "add captions", "native TikTok text", "punch-ins", "add sound effects", "B-roll over a voiceover", "green screen me", "cut me out of the background", or "split-screen". Renders a finished 9:16 video with word-timed captions, cuts, zooms, highlights and sound effects, all on the user's own Mac.
 ---
 
 # Short-form video editor
 
-**Part 1: make UGC clips with Muse.** No clips yet? Follow `references/ai-ugc-ads.md`. Example camera angles are in `examples/angles/`.
-**Part 2: edit the video.** Got clips, AI or real? Everything below.
+No clips yet? Use the `muse-ugc-creator` skill that comes with this one. It makes the person and the talking take.
 
 In this file `<skill>` means the folder that holds this SKILL.md.
 
-**Read when it applies:** `references/edit-rules.md` before planning any edit. `references/ai-ugc-ads.md` when the clips still need making with AI. `references/polished-talking-head.md` when a presenter wants a polished edit.
+**Read when it applies:** `references/edit-rules.md` before planning any edit. `references/polished-talking-head.md` when a presenter wants a polished edit.
 
 ```bash
 node "<skill>/tools/ve.mjs" build <plan.json>
@@ -33,6 +32,7 @@ You write an **edit plan** (JSON). The tool times every word of the voiceover, c
 
 ## The loop
 
+0. **Shot list.** If the folder has a `shot-list.md`, follow it: the talking take is the main track and each B-roll clip covers its line.
 1. **Footage.** `node <skill>/tools/ve.mjs index <folder>` writes `ve-index/index.json` and `index.jpg` (three frames per clip with name, length and labels) in the current folder. Look at `index.jpg` and pick clips by what is in them.
 2. **Voiceover.** Use the user's recording (`"voiceover": {"file": "..."}`). Otherwise `{"tts": true}` makes a voice on this Mac: say in your report that it is a placeholder.
 3. **Plan.** One shot per phrase. Each shot's `say` is the first few words of the line it covers, exactly as in the script; the cut lands on that word. Clip paths are relative to the plan file.

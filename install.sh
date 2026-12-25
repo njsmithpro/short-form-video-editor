@@ -9,20 +9,24 @@ DEST="$HOME/$NAME"
 fail() { echo "install: $1" >&2; exit 1; }
 
 case "${1:-}" in
-  claude)          LINKS=("$HOME/.claude/skills/$NAME");;
-  chatgpt|codex)   LINKS=("$HOME/.agents/skills/$NAME");;
-  both)            LINKS=("$HOME/.claude/skills/$NAME" "$HOME/.agents/skills/$NAME");;
+  claude)          DIRS=("$HOME/.claude/skills");;
+  chatgpt|codex)   DIRS=("$HOME/.agents/skills");;
+  both)            DIRS=("$HOME/.claude/skills" "$HOME/.agents/skills");;
   *) echo "usage: ./install.sh claude | chatgpt | both"; exit 1;;
 esac
+# Two skills: the editor, and the UGC creator that sits inside it.
+SKILLS=("$NAME" "muse-ugc-creator")
+target() { if [ "$1" = "$NAME" ]; then echo "$DEST"; else echo "$DEST/$1"; fi; }
 
 # Check before changing anything: never replace something we did not make.
-for link in "${LINKS[@]}"; do
+for dir in "${DIRS[@]}"; do for s in "${SKILLS[@]}"; do
+  link="$dir/$s"
   if [ -L "$link" ]; then
-    [ "$(readlink "$link")" = "$DEST" ] || fail "$link already points somewhere else. Move it, then run this again."
+    [ "$(readlink "$link")" = "$(target "$s")" ] || fail "$link already points somewhere else. Move it, then run this again."
   elif [ -e "$link" ]; then
     fail "$link already exists. Move or rename it, then run this again."
   fi
-done
+done; done
 if [ -e "$DEST" ] && [ ! -f "$DEST/tools/ve.mjs" ]; then
   fail "$DEST exists and is not this skill. Move or rename it, then run this again."
 fi
@@ -33,11 +37,13 @@ if [ "$SRC" != "$(cd "$DEST" 2>/dev/null && pwd -P || true)" ]; then
   rsync -a --exclude .venv --exclude sfx --exclude tools/bin --exclude .git "$SRC/" "$DEST/"
 fi
 bash "$DEST/setup.sh"
-for link in "${LINKS[@]}"; do
-  mkdir -p "$(dirname "$link")"
-  [ -L "$link" ] || ln -s "$DEST" "$link"
+for dir in "${DIRS[@]}"; do for s in "${SKILLS[@]}"; do
+  link="$dir/$s"
+  mkdir -p "$dir"
+  [ -L "$link" ] || ln -s "$(target "$s")" "$link"
   echo "Linked: $link"
-done
+done; done
 echo
-echo "Installed. Close and reopen the app, then say:"
+echo "Installed. Close and reopen the app, then say one of these:"
+echo "  Use the muse-ugc-creator skill to make a UGC video for my product."
 echo "  Use the short-form-video-editor skill to edit the clips in this folder."

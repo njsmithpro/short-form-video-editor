@@ -1,6 +1,11 @@
 # Start here
 
-This is the video editing agent from my YouTube video. Give it your clips and a script or voiceover. It cuts a vertical ad with captions, zooms and sound effects, on your own Mac.
+This is the video editing agent from my YouTube video, plus the skill that makes the clips.
+
+1. **Make the UGC** (`muse-ugc-creator`): a realistic AI person, talking to their phone, with your product.
+2. **Edit it** (`short-form-video-editor`): cuts, captions, framing and sound effects, on your own Mac.
+
+One install sets up both.
 
 It works with **Claude** and **ChatGPT**. Follow one section below, or both.
 
@@ -10,7 +15,7 @@ It works with **Claude** and **ChatGPT**. Follow one section below, or both.
 - About 5 GB of free space and a decent connection for the first setup.
 - A Claude or ChatGPT plan that includes their coding agent. Check your plan before you start.
 
-The editor itself is free. It does not make AI videos. Making clips (with Muse, for example) needs a separate account that costs money. The guide for that is in `references/ai-ugc-ads.md`.
+The editor is free. Making the AI clips needs a [Higgsfield](https://higgsfield.ai?fpr=nick-d5a1da) account with credits. That's my affiliate link, so I get a commission if you buy through it.
 
 **A normal chat on the website or your phone won't work.** The editor has to run on your Mac, so you need the desktop app or the Terminal version.
 
@@ -55,9 +60,9 @@ Put your clips in a new folder, open it in the app and paste one of these.
 
 **You have nothing yet**
 
-> Use the short-form-video-editor skill. Read references/ai-ugc-ads.md and help me plan an AI UGC ad for [your product]. Tell me what it will cost before you make anything.
+> Use the muse-ugc-creator skill. Make me a UGC video for [your product]. Start by asking me what you need, then suggest three people who'd really buy it. Tell me what it costs before you make anything.
 
-The first edit is slow because it downloads a few parts. After that it is much quicker.
+Then, when you have your clips: "Now edit it with the short-form-video-editor skill."
 
 ## Asking for changes
 
@@ -77,7 +82,7 @@ Say the time and what you want: "At 0:07 show the product when he says ginger" w
 ## Update or remove it
 
 - **Update:** download the new version and run the same install prompt again. Styles you added under your own file names stay. Changes to the files that came with it are replaced.
-- **Remove:** delete `short-form-video-editor` from your home folder, from `~/.claude/skills` and from `~/.agents/skills`. Your videos aren't touched.
+- **Remove:** delete `short-form-video-editor` from your home folder, and both skill names from `~/.claude/skills` and `~/.agents/skills`. Your videos aren't touched.
 
 ## Your privacy
 

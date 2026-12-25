@@ -1,8 +1,11 @@
-# Make UGC with Muse, then edit it: a skill for Claude and ChatGPT
+# Make UGC with Muse, then edit it: two skills for Claude and ChatGPT
 
-**Part 1: make UGC clips with Muse.** Camera angles, example shots and copy-paste prompts, in [references/ai-ugc-ads.md](references/ai-ugc-ads.md). Making clips needs a Higgsfield account with credits.
+| Skill | What it does | Needs |
+|---|---|---|
+| **1. `muse-ugc-creator`** | Makes a realistic person, writes how they'd talk, films one phone-style take where they bring your product into shot, then plans and makes the B-roll | [Higgsfield](https://higgsfield.ai?fpr=nick-d5a1da) credits (affiliate link: I get a commission if you buy through it) |
+| **2. `short-form-video-editor`** | Cuts the clips, removes dead air, adds captions, framing and sound effects | Free, runs on your Mac |
 
-**Part 2: edit the video.** Cuts, captions, framing, zooms and sound effects. Works on AI clips or your own footage, free.
+Use both, or just the one you need. The rest of this page is about the editor.
 
 Give it a script or voiceover and your clips. It gives back a finished 9:16 video with word-timed captions, cuts, punch-ins, highlights and sound effects, plus a contact sheet so you (and Claude) can check it.
 
