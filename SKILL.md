@@ -27,7 +27,6 @@ You write an **edit plan** (JSON). The tool times every word of the voiceover, c
 2. **Nothing gets posted.** Do not upload or publish a render. Show the user the file and wait.
 3. **Run outside the sandbox.** In Codex and other sandboxed agents, `ve.mjs`, `tighten.py`, `setup.sh` and `install.sh` need the graphics chip, the internet and a hidden Chrome. Ask the user to approve running them outside the sandbox before the first one. If they said not to ask questions, request the approval anyway; it is a permission, not a question. Do not rebuild the edit by hand with other tools because the sandbox blocked it.
 4. **Look before you say it is done.** After every build, open the `qc/contact-*.jpg` sheets the tool prints, check them (list below), fix and rebuild.
-5. **Claims.** Do not invent product facts, results or health claims. If the script needs a fact you cannot source, ask.
 
 ## The loop
 

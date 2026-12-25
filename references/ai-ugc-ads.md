@@ -50,8 +50,3 @@ Swap the parts in [brackets]. Attach the pictures in the order given.
 | Voice changes between clips | One long take for all the talking. B-roll stays silent |
 | A word comes out wrong | Spell out how it sounds in the prompt, or change the word |
 | It looks too clean | `python3 tools/phonepass.py in.mp4 out.mp4 soft` on generated clips, not on label close-ups |
-
-## Be straight with people
-- Do not use a made-up person to give a fake review or claim a result nobody had. Many countries ban fake testimonials in ads.
-- Label AI content where the platform asks for it.
-- Health, money and before/after claims need proof, whoever is saying them.
