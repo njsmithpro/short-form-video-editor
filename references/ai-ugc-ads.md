@@ -11,13 +11,13 @@ Most AI UGC looks fake because of the shot, not the person. Ask: **how would thi
 |---|---|---|
 | Selfie | Arm's length, front camera | Talking to the viewer |
 | Propped | Phone leaning on something on the table, looking up | Talking with both hands free |
-| POV | You see their hands | Product, laptop, what they are doing |
+| POV | You see their hands | Showing the product |
 | Low and walking | Phone held low, pointing up | Out and about, energy |
 
 ## Your camera angles
-Three example shots come with this skill, in `examples/angles/`: `selfie.jpg`, `propped.jpg` and `low-walking.jpg`. The person in them is AI. Use them as the angle picture straight away.
+Four example shots come with this skill, in `examples/angles/`: `selfie.jpg`, `propped.jpg`, `pov-product.jpg` and `low-walking.jpg`. The person in them is AI. Use the selfie, propped and walking ones as the angle picture straight away. The POV one shows you the grip and angle to copy with your own product.
 
-![Selfie](../examples/angles/selfie.jpg) ![Propped](../examples/angles/propped.jpg) ![Low and walking](../examples/angles/low-walking.jpg)
+![Selfie](../examples/angles/selfie.jpg) ![Propped](../examples/angles/propped.jpg) ![POV with product](../examples/angles/pov-product.jpg) ![Low and walking](../examples/angles/low-walking.jpg)
 
 **Want it closer to how you film? Take your own (2 minutes).** The AI copies only the angle, not your face, clothes or room. For POV, take your own photo, because it needs your product in your hand.
 
