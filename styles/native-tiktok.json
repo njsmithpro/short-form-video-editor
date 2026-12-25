@@ -1,0 +1,133 @@
+{
+  "_about": "Base style: native TikTok text (white, black outline) over voiceover and B-roll. Your own style files list only what differs.",
+  "canvas": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "safe": {
+    "x": 120,
+    "y": 288,
+    "w": 768,
+    "h": 960
+  },
+  "font": {
+    "family": "TikTok Sans",
+    "file": "TikTokSans.ttf",
+    "weight": 700
+  },
+  "captions": {
+    "enabled": true,
+    "y": 1190,
+    "size": 60,
+    "fill": "#ffffff",
+    "stroke": "#000000",
+    "strokeRatio": 0.14,
+    "case": "sentence",
+    "maxWords": 4,
+    "maxChars": 24,
+    "lead": 0.04,
+    "holdGap": 0.6,
+    "keepPunctuation": "?!",
+    "emphasisColor": null
+  },
+  "hook": {
+    "y": 440,
+    "size": 84,
+    "look": "stroke",
+    "maxWidth": 820
+  },
+  "label": {
+    "y": 340,
+    "size": 38,
+    "look": "pill"
+  },
+  "cta": {
+    "y": 440,
+    "size": 76,
+    "look": "stroke"
+  },
+  "zoom": {
+    "auto": true,
+    "push": 1.07,
+    "punch": 1.14,
+    "minShotForMove": 1.0,
+    "headroom": 1.25
+  },
+  "reframe": {
+    "auto": true,
+    "max": 1.3,
+    "target": [
+      0.5,
+      0.4
+    ],
+    "tolerance": [
+      0.1,
+      0.14
+    ]
+  },
+  "pacing": {
+    "maxShot": 3.5,
+    "hookWindow": 2.2,
+    "hookCuts": 2,
+    "minLength": 12,
+    "maxLength": 40,
+    "tail": 0.35
+  },
+  "voice": {
+    "voice": "bf_emma",
+    "speed": 1.15,
+    "tighten": true,
+    "maxGap": 0.28,
+    "keepGap": 0.1,
+    "volume": 1.0
+  },
+  "music": {
+    "volume": 0.13
+  },
+  "sfx": {
+    "enabled": true,
+    "volume": 0.32,
+    "minGap": 0.5,
+    "cutEvery": 2,
+    "punch": [
+      "swish-soft",
+      "whoosh-fast-soft",
+      "swish-medium"
+    ],
+    "cut": [
+      "whoosh-fast-soft",
+      "whoosh-medium-soft",
+      "whoosh-fast-medium"
+    ],
+    "text": [
+      "pop-small-in",
+      "pop-medium-in",
+      "pop-small-bubble"
+    ],
+    "highlight": [
+      "shimmer-short-soft",
+      "click-snap-soft"
+    ],
+    "cta": [
+      "impact-medium-soft"
+    ]
+  },
+  "highlight": {
+    "blurSigma": 16,
+    "dim": 0.62,
+    "fade": 0.18,
+    "size": [
+      0.5,
+      0.3
+    ]
+  },
+  "loudness": {
+    "lufs": -14,
+    "truePeak": -1.5
+  },
+  "render": {
+    "quality": "looks",
+    "clean": true
+  }
+}

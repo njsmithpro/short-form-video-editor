@@ -1,0 +1,8 @@
+{
+  "_about": "Copy this, keep only what differs from native-tiktok.json, and set \"style\" in your plan.",
+  "voice": { "voice": "am_michael", "speed": 1.15 },
+  "captions": { "size": 58, "emphasisColor": "#ffe14a" },
+  "label": { "look": "stroke", "size": 66, "case": "upper" },
+  "sfx": { "volume": 0.24, "cutEvery": 3 },
+  "banned_words": []
+}

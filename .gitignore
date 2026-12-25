@@ -1,0 +1,8 @@
+.venv/
+sfx/
+tools/bin/
+tools/models/
+renders/
+ve-index/
+__pycache__/
+.DS_Store

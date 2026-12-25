@@ -1,0 +1,16 @@
+{
+  "title": "morning-routine",
+  "script": "I fixed my mornings with one small change. I put my phone in another room before bed. So when I wake up, there is nothing to scroll. Now I make coffee first. Then I open my notebook and write down one job. Just one. It takes two minutes, and the whole day feels calmer. Try it tomorrow.",
+  "voiceover": { "tts": true },
+  "hook": { "text": "one small change\nto my mornings" },
+  "shots": [
+    { "clip": "footage/wake-up.mp4", "say": "I fixed my" },
+    { "clip": "footage/desk.mp4", "say": "with one small" },
+    { "clip": "footage/phone-down.mp4", "say": "I put my" },
+    { "clip": "footage/coffee.mp4", "say": "Now I make", "label": "coffee first" },
+    { "clip": "footage/notebook.mp4", "say": "Then I open", "highlight": { "type": "dim", "from": 0.3, "to": 1.6 } },
+    { "clip": "footage/desk.mp4", "say": "Just one" },
+    { "clip": "footage/wake-up.mp4", "say": "It takes two", "zoom": "punch" }
+  ],
+  "cta": { "text": "try it tomorrow" }
+}
