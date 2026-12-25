@@ -1,9 +1,12 @@
 ---
 name: short-form-video-editor
-description: Edit short-form vertical video (TikTok, Reels, Shorts, paid social ads) from a script or voiceover plus footage. Use for "edit this", "make a video from this footage", "add captions", "native TikTok text", "punch-ins", "add sound effects", "B-roll over a voiceover", "green screen me", "cut me out of the background", or "split-screen". Renders a finished 9:16 video with word-timed captions, cuts, zooms, highlights and sound effects, all on the user's own Mac.
+description: Plan and prompt AI UGC clips (Muse Video 2), then edit short-form vertical video (TikTok, Reels, Shorts, paid social ads) from a script or voiceover plus footage. Use for "edit this", "make a video from this footage", "add captions", "native TikTok text", "punch-ins", "add sound effects", "B-roll over a voiceover", "green screen me", "cut me out of the background", or "split-screen". Renders a finished 9:16 video with word-timed captions, cuts, zooms, highlights and sound effects, all on the user's own Mac.
 ---
 
 # Short-form video editor
+
+**Part 1: make UGC clips with Muse.** No clips yet? Follow `references/ai-ugc-ads.md`. Example camera angles are in `examples/angles/`.
+**Part 2: edit the video.** Got clips, AI or real? Everything below.
 
 In this file `<skill>` means the folder that holds this SKILL.md.
 

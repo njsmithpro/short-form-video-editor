@@ -669,7 +669,6 @@ function cmdBuild(args) {
   }
   for (const g of groups) if (g.end - g.start < MIN_CAPTION - 0.02) warnings.push(`Caption "${g.text}" at ${g.start}s shows for only ${r3(g.end - g.start)}s. Move the cut next to it so it can join its neighbour.`);
   if (total < st.pacing.minLength || total > st.pacing.maxLength) warnings.push(`Length is ${total}s; the usual range is ${st.pacing.minLength} to ${st.pacing.maxLength}s.`);
-  if (!plan.hook?.text) warnings.push("No hook text on frame 0.");
 
   const ctx = { plan, st, shots, groups, overlays, sfx, voice, music, total, regions };
   fs.writeFileSync(path.join(proj, "index.html"), buildHtml(ctx));

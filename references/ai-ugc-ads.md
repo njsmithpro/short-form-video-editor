@@ -1,4 +1,4 @@
-# Making the clips: AI UGC ads that look like a real phone
+# Part 1: Make UGC clips with Muse
 
 Use this when someone wants an AI person in the ad and has no footage. The editor works with clips from any source. This covers making them with an image model and a video model (Nick's ads used Nano Banana for pictures and Meta's Muse Video 2 for video, both through Higgsfield).
 
@@ -14,8 +14,12 @@ Most AI UGC looks fake because of the shot, not the person. Ask: **how would thi
 | POV | You see their hands | Product, laptop, what they are doing |
 | Low and walking | Phone held low, pointing up | Out and about, energy |
 
-## Getting your reference photos (2 minutes)
-No example photos come with this skill. Take your own on your phone. The AI copies only the angle, not your face, clothes or room.
+## Your camera angles
+Three example shots come with this skill, in `examples/angles/`: `selfie.jpg`, `propped.jpg` and `low-walking.jpg`. The person in them is AI. Use them as the angle picture straight away.
+
+![Selfie](../examples/angles/selfie.jpg) ![Propped](../examples/angles/propped.jpg) ![Low and walking](../examples/angles/low-walking.jpg)
+
+**Want it closer to how you film? Take your own (2 minutes).** The AI copies only the angle, not your face, clothes or room. For POV, take your own photo, because it needs your product in your hand.
 
 1. **Selfie:** front camera, arm's length, a little below eye level. Head and chest in frame.
 2. **Propped:** lean the phone on a mug on the table, front camera, sit back and talk.
@@ -24,7 +28,7 @@ No example photos come with this skill. Take your own on your phone. The AI copi
 
 Hold the phone upright. Put the photos in a folder called `my-angles`, with a clear photo of your product, and tell your AI where the folder is.
 
-**Don't want to take photos?** Skip them. Attach only the character picture and use this:
+**No angle picture at all?** Attach only the character picture and use this:
 > Photo of the person in image 1: same face, hair and clothes. Handheld front-camera phone selfie at arm's length, lens just below eye level and tilted slightly up, head and chest filling the frame. Setting: [room]. Mid-sentence, [mood], looking into the lens. No phone visible. Ordinary phone front camera look: natural skin texture and pores, slight noise, flat unedited colour, not retouched. No text, no captions, no logos.
 
 For the other angles, swap the second sentence for the one you want, using the list above. Your own photo usually gets closer to a real phone angle.
@@ -40,7 +44,7 @@ For the other angles, swap the second sentence for the one you want, using the l
 ## Prompts
 Swap the parts in [brackets]. Attach the pictures in the order given.
 
-**Picture: selfie** (image 1 = character, image 2 = your photo)
+**Picture: selfie** (image 1 = character, image 2 = your angle photo or one from `examples/angles/`)
 > Photo of the person in image 1: same face, hair and clothes. Image 2 is ONLY a reference for camera angle and framing: handheld front-camera phone selfie at arm's length, lens just below eye level and tilted slightly up, head and chest filling the frame. Do not copy the person, clothes or location from image 2. Setting: [room]. Mid-sentence, [mood], looking into the lens. No phone visible. Ordinary phone front camera look: natural skin texture and pores, slight noise, flat unedited colour, not retouched. No text, no captions, no logos.
 
 **Picture: product in hand** (image 1 = your photo of the product in a hand, image 2 = character)

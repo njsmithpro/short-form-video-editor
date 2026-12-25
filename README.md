@@ -1,4 +1,8 @@
-# Short-form video editor: a skill for Claude and ChatGPT
+# Make UGC with Muse, then edit it: a skill for Claude and ChatGPT
+
+**Part 1: make UGC clips with Muse.** Camera angles, example shots and copy-paste prompts, in [references/ai-ugc-ads.md](references/ai-ugc-ads.md). Making clips needs a Higgsfield account with credits.
+
+**Part 2: edit the video.** Cuts, captions, framing, zooms and sound effects. Works on AI clips or your own footage, free.
 
 Give it a script or voiceover and your clips. It gives back a finished 9:16 video with word-timed captions, cuts, punch-ins, highlights and sound effects, plus a contact sheet so you (and Claude) can check it.
 
