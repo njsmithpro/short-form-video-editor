@@ -11,7 +11,7 @@ Read before planning any edit. These come from making real paid ads, and from th
 Give every number its scale: "$2.41" means little until you add "for eight seconds".
 
 ## 2. Hook (first 2 seconds)
-- Frame 0 already shows something happening, with the hook text on it.
+- Frame 0 already shows something happening. Hook text is optional: not every video needs it.
 - Two or three cuts in the first 2 seconds, unless it is one continuous take.
 - For a person talking: their face, then the thing they are talking about, then back to them.
 - Use plain words a stranger understands the first time.

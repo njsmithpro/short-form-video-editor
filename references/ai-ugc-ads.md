@@ -14,7 +14,20 @@ Most AI UGC looks fake because of the shot, not the person. Ask: **how would thi
 | POV | You see their hands | Product, laptop, what they are doing |
 | Low and walking | Phone held low, pointing up | Out and about, energy |
 
-**Take these four photos of yourself, on your own phone.** They are your camera angles. No example photos come with this skill: your own work best, because they show how you really hold a phone. The AI copies only the angle, not your face.
+## Getting your reference photos (2 minutes)
+No example photos come with this skill. Take your own on your phone. The AI copies only the angle, not your face, clothes or room.
+
+1. **Selfie:** front camera, arm's length, a little below eye level. Head and chest in frame.
+2. **Propped:** lean the phone on a mug on the table, front camera, sit back and talk.
+3. **POV:** back camera, held near your chin, pointing at your other hand holding the product.
+4. **Low and walking:** front camera at waist height, pointing up at you.
+
+Hold the phone upright. Put the photos in a folder called `my-angles`, with a clear photo of your product, and tell your AI where the folder is.
+
+**Don't want to take photos?** Skip them. Attach only the character picture and use this:
+> Photo of the person in image 1: same face, hair and clothes. Handheld front-camera phone selfie at arm's length, lens just below eye level and tilted slightly up, head and chest filling the frame. Setting: [room]. Mid-sentence, [mood], looking into the lens. No phone visible. Ordinary phone front camera look: natural skin texture and pores, slight noise, flat unedited colour, not retouched. No text, no captions, no logos.
+
+For the other angles, swap the second sentence for the one you want, using the list above. Your own photo usually gets closer to a real phone angle.
 
 ## Steps
 1. **Character.** One clear picture of a made-up person. Do not copy a real person's face or voice without their permission.

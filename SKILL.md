@@ -42,7 +42,7 @@ You write an **edit plan** (JSON). The tool times every word of the voiceover, c
 
 The short version. `references/edit-rules.md` has the full set, with the line test to run on every line.
 
-- **Hook first.** The first frame already shows something happening, with the hook text on it. Two to three cuts in the first 2 seconds.
+- **Hook first.** The first frame already shows something happening. Hook text is optional: add it only when the user asks for it or the opening makes no sense without it. Two to three cuts in the first 2 seconds.
 - **Every shot moves:** a push-in on the focal point, a punch-in on a word, or a straight cut to a clip that has movement in it. No frozen-looking shots. The tool alternates push and punch unless the plan says otherwise.
 - **The picture shows what the line says** at that moment. Watch the clip before using it.
 - **Short shots.** The tool warns above 3.5 s without a cut-in.
@@ -60,7 +60,7 @@ See `examples/plan.json`. Top level:
 | `title` | Names the output folder and files |
 | `script` | The words. Captions use this spelling |
 | `voiceover` | `{"file": "..."}` or `{"tts": true}`. `tighten: false` keeps pauses |
-| `hook` | `{"text", "until", "y", "size", "look"}`. On screen from frame 0. `look`: `stroke`, `box` or `pill` |
+| `hook` | Optional. `{"text", "until", "y", "size", "look"}`. On screen from frame 0. `look`: `stroke`, `box` or `pill` |
 | `shots` | The cut list, below |
 | `cta` | `{"text"}` over the last shot |
 | `text` | Extra lines: `[{"text", "start", "end", "y", "size", "look"}]` |
@@ -104,8 +104,8 @@ Other helpers: `tools/check-cuts.sh video.mp4 folder edit.json 2.4,7.1` saves a 
 
 The yellow box is the text-safe area.
 
-- Hook text clear of the face (move it with `hook.y`).
-- Frame 0: hook text on screen, action already happening, nothing warped.
+- Frame 0: action already happening, nothing warped.
+- If there is hook text, keep it clear of the face (move it with `hook.y`).
 - Captions and labels inside the box, readable, off faces and products, in the same place across cuts.
 - The subject sits around the centre and does not jump across cuts.
 - Each line shows the right picture, and punch-ins land on the intended word (`edit.json` lists times).
