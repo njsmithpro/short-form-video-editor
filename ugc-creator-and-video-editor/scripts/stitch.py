@@ -28,8 +28,11 @@ norm = lambda s: re.sub(r"[^a-z0-9]", '', s.lower().replace('’', "'"))
 
 def timings(base, script):
     """Script words, each with the time it is really said."""
+    import numpy as np
     from faster_whisper import WhisperModel
-    seg, _ = WhisperModel('small.en', device='cpu', compute_type='int8').transcribe(base, word_timestamps=True, initial_prompt=script)
+    # ffmpeg reads the sound, because faster-whisper's own reader breaks with the newest PyAV
+    pcm = sp.check_output(['ffmpeg', '-v', 'error', '-i', base, '-vn', '-ac', '1', '-ar', '16000', '-f', 'f32le', '-'])
+    seg, _ = WhisperModel('small.en', device='cpu', compute_type='int8').transcribe(np.frombuffer(pcm, np.float32), word_timestamps=True, initial_prompt=script)
     heard = [(w.start, w.end, w.word.strip()) for s in seg for w in s.words]; S = script.split(); T = [None] * len(S)
     m = difflib.SequenceMatcher(None, [norm(x) for x in S], [norm(h[2]) for h in heard], autojunk=False)
     for a, b, n in m.get_matching_blocks():

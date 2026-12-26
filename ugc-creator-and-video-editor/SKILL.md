@@ -11,7 +11,9 @@ It helps the user build their perfect UGC creator: who they are, how they look a
 
 **Needs:** a Higgsfield account with credits, connected to Claude or ChatGPT (connector address: `https://mcp.higgsfield.ai/mcp`). Not connected? Write the prompts and tell the user which pictures to attach, and they paste them in on the website. Pictures use Nano Banana 3, video uses Muse Video 2. Check the names in the model list first, because they change.
 
-**Credits:** quote the cost and wait for a yes before every paid step.
+**Credits:** quote the cost and wait for a yes before every paid step. As a guide, in December 2026 a picture was 0.75 credits and video was 1 credit a second, so an 8 second test was 8. Prices change, so get a live quote when you can. If you can't, give the guide price and say that's what it is.
+
+**Stick to the job.** Only use facts about the product that the user gave you. If a line needs one you don't have, ask. Don't add legal or ad policy advice unless they ask for it.
 
 ## The one test
 **Could this person have filmed it alone, with one phone?** If someone else had to hold the camera, change the shot.
