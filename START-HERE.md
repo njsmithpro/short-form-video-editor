@@ -14,7 +14,7 @@ You'll need a [Higgsfield](https://higgsfield.ai?fpr=nick-d5a1da) account with c
 ## In Claude
 
 1. In settings, make sure "Code execution and file creation" is on.
-2. Go to **Plugins**, press **Add**, then **Upload plugin**, and pick the zip.
+2. Go to **Plugins**, press **Add**, then **Upload plugin**, and pick the zip. No Plugins button, or it won't take the zip? Go to **Customize**, then **Skills**, press **+**, **Create skill**, **Upload a skill**.
 3. Go to **Connectors**, add a **custom connector**, paste `https://mcp.higgsfield.ai/mcp` and sign in.
 4. Start a new chat, add a photo of your product and paste this:
 
