@@ -5,7 +5,7 @@ description: Edit short-form vertical video (TikTok, Reels, Shorts, paid social 
 
 # Short-form video editor
 
-No clips yet? Use the `muse-ugc-creator` skill that comes with this one. It makes the person and the talking take.
+No clips yet? Use the `ugc-creator-and-video-editor` skill that comes with this one. It makes the person and the talking take.
 
 In this file `<skill>` means the folder that holds this SKILL.md.
 

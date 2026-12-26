@@ -1,11 +1,11 @@
 ---
-name: muse-ugc-creator
-description: Make a realistic AI UGC creator and film a phone-style video of them with their product - build a believable person in Nano Banana 3, write the script the way that person talks, then make one talking take in Muse Video 2 where they bring the product into shot, plus the right B-roll for the product. Use for "make a UGC ad", "make me a UGC creator", "realistic AI person", "Muse", "talking to camera with my product", "make it look less AI", "what B-roll do I need", or "turn this script into UGC".
+name: ugc-creator-and-video-editor
+description: Make a realistic AI UGC creator and edit the finished ad. Asks what your avatar looks and sounds like (age, gender, accent, where they film), builds them in Nano Banana 3, films them with your product in Muse Video 2, adds the B-roll, then edits it with captions. Use for "make a UGC ad", "make me a UGC creator", "make my avatar", "realistic AI person", "Muse", "talking to camera with my product", "make it look less AI", "what B-roll do I need", "edit my UGC", or "turn this script into UGC".
 ---
 
-# Muse UGC creator
+# UGC Creator and Video Editor
 
-Give it a product and an idea. It makes a person, writes how they'd say it, films one phone-style take of them bringing the product into shot, then plans the B-roll to cut over the top.
+It helps the user build their perfect UGC creator: who they are, how they look and how they talk. Then it writes how they'd say it, films one phone-style take of them bringing the product into shot, makes the B-roll, then edits it all into a finished ad with captions.
 
 `<skill>` means the folder that holds this file. All prompts are in `<skill>/references/prompts.md`. Look at the pictures in `<skill>/examples/` before writing any.
 
@@ -16,12 +16,19 @@ Give it a product and an idea. It makes a person, writes how they'd say it, film
 ## The one test
 **Could this person have filmed it alone, with one phone?** If someone else had to hold the camera, change the shot.
 
+Every shot is the person filming themselves, or filming their world. There are only three ways to do that:
+- **Point it out (POV):** what they're looking at. The product in their hand, the mess on the side, the mugs in the sink.
+- **Turn it round (selfie):** at arm's length, talking to it.
+- **Prop it up:** leant on whatever was there, so their hands are free.
+
+Then ask one more thing: **would they really have filmed this moment?** Nobody sets up a tripod to film themselves crying or in pain. If they're upset or hurting, they talk about it afterwards, or point the phone at the thing that caused it.
+
 ## The steps
 Do them in order. Show the user each result and wait for a yes before moving on.
 
-**1. Ask four things.** What's the product, and do you have a clear photo of it? Who would really buy it? What's the one thing to say? Do you have a script already?
+**1. The avatar.** Ask if they've got one saved. If not, open with the question in "Your avatar" below. Then ask about the product: what is it, have you got a clear photo, what's the one thing to say, and do you have a script?
 
-**2. Make the person.** Suggest three different people who fit the buyer: age, town, hair, clothes they'd really own, the room behind them. The user picks one. Then use the **Person** prompt.
+**2. Make the person.** Use the **Person** prompt with their answers.
 - Don't ask for perfect. Ask for a normal phone photo: bad light, uneven skin, messy room.
 - Words like "handsome", "studio" and "soft light" make people look like wax.
 - Want a different face? Write a fresh prompt. Editing the old picture barely changes it.
@@ -30,7 +37,7 @@ Do them in order. Show the user each result and wait for a yes before moving on.
 
 **4. Make the opening picture.** Pick a phone position and use the **Opening picture** prompt. This picture tells Muse where the camera is, so get it right before paying for video. Check hands, fingers, room and angle.
 
-**5. Test for 8 seconds.** Use the first line or two only. Check the face, voice and accent. If you like the voice, save its sound and use it as the voice reference from now on.
+**5. Test for 8 seconds.** Use the first line or two only. Check the face, voice and accent. Keep going until it's them, then save the creator (see "Getting the creator right").
 
 **6. Make the full take.** Use the **Talking take with product** prompt: one take, up to 30 seconds. They start talking, then reach for the product and bring it into shot.
 
@@ -40,7 +47,42 @@ Do them in order. Show the user each result and wait for a yes before moving on.
 
 **9. Make the B-roll.** Picture first, then a silent 5 second clip. Real footage of the product beats AI footage of it.
 
-**10. Edit.** Put everything in one folder: `talking.mp4` plus the B-roll, each named after what it shows, like `broll-pour.mp4`. Save the shot list there too, as `shot-list.md`. Then hand it to the `short-form-video-editor` skill: the talking take is the main track, and each B-roll shot goes over its line while the voice carries on.
+**10. Edit it.** Read `<skill>/references/edit.md`. You run `<skill>/scripts/stitch.py`, on Higgsfield's cloud computer or the user's own. The voice runs the whole way through, each B-roll shot goes over its line, and the captions go on in the safe area. Look at the check sheet, fix any caption sitting on a face or a label, then give the user the finished ad.
+
+## Your avatar
+Always open with this:
+
+> **Do you already know what your avatar looks and sounds like, or do you want me to take you through a few questions?**
+
+**They know:** let them describe the person in their own words. Only ask for what's missing from the list below.
+
+**They want the questions:** ask these, short and plain:
+1. **Male or female?**
+2. **How old?**
+3. **Where are they from?** The town, if they can. That's the accent.
+4. **How strong is the accent?** Light, clear or broad.
+5. **Where are they filming?** Kitchen, bedroom, car, out on a walk.
+6. **What are they like?** Dry, chatty, tired, excited.
+
+Don't suggest a list of people. If they say "you choose" for a question, choose, and tell them what you picked.
+
+**You do the rest.** Work out the hair, clothes, mess, light, phone position and the words they'd use, so it all fits that person. Don't ask about any of it. Then say it back in two lines and get a yes before paying for a picture:
+
+> Donna, 52, from Leeds. Clear accent, not broad. Dry, bit tired. Filming in her kitchen, phone leaning on the worktop.
+
+**Dialling in the accent:** a town beats a country ("Leeds", not "British"). Write the script in their words, because the words carry the accent as much as the voice does. Listen in the 8 second test. Too weak? Name the town again, go one step stronger and add a word or two they'd say. Too much? Go one step lighter.
+
+## Getting the creator right
+This is the main job. Don't rush to the ad. Go round this loop until the user says "that's them":
+
+1. **Avatar.** Get the answers above.
+2. **Face.** Make two pictures. Ask what's off: age, hair, clothes, room, too good-looking? Change that, then write a fresh prompt.
+3. **Voice.** Do the 8 second test. Ask about one thing at a time: the accent, the speed, the mood. Change only that and test again.
+4. **Save them.** Make a folder with their name: `avatar.md` (the answers), `face.jpg`, `voice.mp3` (the sound from the test they liked) and the exact voice line from the prompt that worked.
+
+**Next time, start from that folder.** Same face, same voice, new script. Ask "use Donna again, or make someone new?" before making anybody.
+
+Quote the credits for each round first, so the user decides when it's good enough.
 
 ## Where the phone is
 | Position | How it happens | Example |
@@ -80,7 +122,7 @@ Written lines sound like ads. Talking wanders, moans and leaves things half said
 A shape that works: something's annoying them, what they've tried, "so, these", what it is in plain words, one good reason, then a joke or a callback to the start.
 
 - About 35 words for 15 seconds, 70 for 30.
-- **Accent:** name a town or region and a mood, like "natural Yorkshire accent, dry and warm". The words carry the accent as much as the voice does.
+- **Accent:** comes from the avatar answers.
 - **Tricky names:** spell them how they sound in the prompt, then listen.
 
 **Making more than one?** Change the person, the room, the phone position, what they're doing and how the product arrives. The same set-up looks fake by the third video.

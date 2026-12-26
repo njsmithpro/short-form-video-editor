@@ -11,7 +11,7 @@ For each line ask: **what would you want to see right now?** If the answer is th
 | "So, these" | Product in hand, close up |
 | How it works or what's in it | The part, texture or detail being named |
 | Using it | Hands doing it, one simple step |
-| Life with it | Them getting on with an ordinary day |
+| Life with it | An ordinary day through their eyes: the desk, the walk, the kettle |
 | A joke, a confession, the last line | Nothing. Stay on their face |
 
 ## 2. Match it to the product
@@ -33,7 +33,7 @@ Not listed? Ask: how do you open it, use it, and where does it live? Those are y
 
 ## 3. Film it or make it?
 - **Film it on a phone:** the product close up, labels, textures, screens, before and after. Real beats AI here, and it's free. Match the hand and the room to the person if you can.
-- **Make it with AI:** the person in another room, walking, working, the problem, everyday life.
+- **Make it with AI:** the problem and everyday life, filmed how they'd film it: pointing the phone at it, a selfie, or a low walk. Don't invent a scene of them acting for a camera nobody is holding.
 
 ## 4. Write the shot list
 Show this to the user and get a yes before making anything:
@@ -43,7 +43,7 @@ Show this to the user and get a yes before making anything:
 | "Third time I've microwaved this." | Talking take | - | 2 |
 | "It's cold before I sit down." | Mug going back in the microwave | Film | 2 |
 | "So, this." | Product in hand | Film | 2 |
-| "It keeps it hot till lunch." | Working at a messy desk, mug beside them | AI | 3 |
+| "It keeps it hot till lunch." | Looking down at their desk, mug by the keyboard | AI | 3 |
 | "Right, where did I put it?" | Talking take | - | 2 |
 
 ## Rules

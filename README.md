@@ -1,17 +1,26 @@
-# Make UGC with Muse, then edit it: two skills for Claude and ChatGPT
+# UGC Creator and Video Editor: free skill for Claude and ChatGPT
 
-| Skill | What it does | Needs |
-|---|---|---|
-| **1. `muse-ugc-creator`** | Makes a realistic person, writes how they'd talk, films one phone-style take where they bring your product into shot, then plans and makes the B-roll | [Higgsfield](https://higgsfield.ai?fpr=nick-d5a1da) credits (affiliate link: I get a commission if you buy through it) |
-| **2. `short-form-video-editor`** | Cuts the clips, removes dead air, adds captions, framing and sound effects | Free, runs on your Mac |
+Tell it who your avatar is and give it a photo of your product. It makes the person, films them with your product, adds the extra shots, then edits the finished ad with captions.
 
-Use both, or just the one you need. The rest of this page is about the editor.
+**[Download the skill (zip)](https://github.com/njsmithpro/short-form-video-editor/releases/latest/download/ugc-creator-and-video-editor.zip)**, then follow the steps in **[START-HERE.md](START-HERE.md)**.
+
+- **No Mac needed.** The pictures, clips and edit are made on Higgsfield's computers.
+- **It asks about your avatar:** age, male or female, where they're from, how strong the accent is, where they're filming and what they're like. It works out the rest.
+- **You need** Claude or ChatGPT, and a [Higgsfield](https://higgsfield.ai?fpr=nick-d5a1da) account with credits. That's my affiliate link, so I get a commission if you buy through it.
+
+Shared by Nick, [Nick Smith On AI](https://www.youtube.com/@nicksmithonai).
+
+---
+
+# Extra: the full video editor (Mac only)
+
+Want zooms, highlights, split screens, sound effects or a person cut out of their background? That's `short-form-video-editor`. It's free and runs on your Mac. The rest of this page is about it.
 
 Give it a script or voiceover and your clips. It gives back a finished 9:16 video with word-timed captions, cuts, punch-ins, highlights and sound effects, plus a contact sheet so you (and Claude) can check it.
 
-Shared by Nick, [Nick Smith On AI](https://www.youtube.com/@nicksmithonai). Works in Claude Code and Codex.
+Works in Claude Code and Codex.
 
-**[Download the skill (zip)](https://github.com/njsmithpro/short-form-video-editor/releases/latest/download/short-form-video-editor.zip)**, unzip it, then open [START-HERE.md](START-HERE.md).
+**[Download the editor (zip)](https://github.com/njsmithpro/short-form-video-editor/releases/latest/download/short-form-video-editor.zip)** (the UGC skill is inside too), unzip it, then open [START-HERE.md](START-HERE.md).
 
 ## What you need
 

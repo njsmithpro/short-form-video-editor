@@ -1,13 +1,41 @@
 # Start here
 
-This is the video editing agent from my YouTube video, plus the skill that makes the clips.
+There are two skills. Most people only need the first.
 
-1. **Make the UGC** (`muse-ugc-creator`): a realistic AI person, talking to their phone, with your product.
-2. **Edit it** (`short-form-video-editor`): cuts, captions, framing and sound effects, on your own Mac.
+1. **UGC Creator and Video Editor** (`ugc-creator-and-video-editor`): makes your avatar, films them with your product and edits the ad. No Mac needed.
+2. **Short-form video editor** (`short-form-video-editor`): a bigger editor for zooms, highlights, cut-outs and sound effects. Needs a Mac.
 
-One install sets up both.
+# 1. UGC Creator and Video Editor
 
-It works with **Claude** and **ChatGPT**. Follow one section below, or both.
+**[Download the zip](https://github.com/njsmithpro/short-form-video-editor/releases/latest/download/ugc-creator-and-video-editor.zip)** and don't unzip it.
+
+You'll need a [Higgsfield](https://higgsfield.ai?fpr=nick-d5a1da) account with credits for the pictures and clips. That's my affiliate link, so I get a commission if you buy through it.
+
+## In Claude
+
+1. In settings, make sure "Code execution and file creation" is on.
+2. Go to **Plugins**, press **Add**, then **Upload plugin**, and pick the zip.
+3. Go to **Connectors**, add a **custom connector**, paste `https://mcp.higgsfield.ai/mcp` and sign in.
+4. Start a new chat, add a photo of your product and paste this:
+
+> Use the ugc-creator-and-video-editor skill. Make me a UGC video for my product. Start by asking about my avatar. Tell me what it costs before you make anything.
+
+## In ChatGPT
+
+Use OpenAI's **Codex** app.
+
+1. Unzip the file and open the folder in Codex as a project.
+2. Paste this:
+
+> Copy the ugc-creator-and-video-editor folder into .agents/skills in my home folder, then connect the Higgsfield MCP server at https://mcp.higgsfield.ai/mcp and help me sign in.
+
+3. Restart Codex, add a photo of your product and paste the same message as step 4 above.
+
+Buttons move around. If yours look different, send your AI a screenshot and ask where to click.
+
+# 2. The full video editor (Mac)
+
+One install sets up both skills. It works with **Claude** and **ChatGPT**. Follow one section below, or both.
 
 ## What you need
 
@@ -15,7 +43,7 @@ It works with **Claude** and **ChatGPT**. Follow one section below, or both.
 - About 5 GB of free space and a decent connection for the first setup.
 - A Claude or ChatGPT plan that includes their coding agent. Check your plan before you start.
 
-The editor is free. Making the AI clips needs a [Higgsfield](https://higgsfield.ai?fpr=nick-d5a1da) account with credits. That's my affiliate link, so I get a commission if you buy through it.
+The editor is free.
 
 **A normal chat on the website or your phone won't work.** The editor has to run on your Mac, so you need the desktop app or the Terminal version.
 
@@ -60,7 +88,7 @@ Put your clips in a new folder, open it in the app and paste one of these.
 
 **You have nothing yet**
 
-> Use the muse-ugc-creator skill. Make me a UGC video for [your product]. Start by asking me what you need, then suggest three people who'd really buy it. Tell me what it costs before you make anything.
+> Use the ugc-creator-and-video-editor skill. Make me a UGC video for [your product]. Start by asking about my avatar. Tell me what it costs before you make anything.
 
 Then, when you have your clips: "Now edit it with the short-form-video-editor skill."
 
@@ -82,7 +110,7 @@ Say the time and what you want: "At 0:07 show the product when he says ginger" w
 ## Update or remove it
 
 - **Update:** download the new version and run the same install prompt again. Styles you added under your own file names stay. Changes to the files that came with it are replaced.
-- **Remove:** delete `short-form-video-editor` from your home folder, and both skill names from `~/.claude/skills` and `~/.agents/skills`. Your videos aren't touched.
+- **Remove:** delete `short-form-video-editor` from your home folder, and the skill names from `~/.claude/skills` and `~/.agents/skills`. Your videos aren't touched.
 
 ## Your privacy
 

@@ -15,8 +15,14 @@ case "${1:-}" in
   *) echo "usage: ./install.sh claude | chatgpt | both"; exit 1;;
 esac
 # Two skills: the editor, and the UGC creator that sits inside it.
-SKILLS=("$NAME" "muse-ugc-creator")
+SKILLS=("$NAME" "ugc-creator-and-video-editor")
 target() { if [ "$1" = "$NAME" ]; then echo "$DEST"; else echo "$DEST/$1"; fi; }
+
+# The UGC skill used to be called muse-ugc-creator. Take away our old link so it does not show up twice.
+for dir in "${DIRS[@]}"; do
+  old="$dir/muse-ugc-creator"
+  if [ -L "$old" ] && [ "$(readlink "$old")" = "$DEST/muse-ugc-creator" ]; then rm "$old"; fi
+done
 
 # Check before changing anything: never replace something we did not make.
 for dir in "${DIRS[@]}"; do for s in "${SKILLS[@]}"; do
@@ -45,5 +51,5 @@ for dir in "${DIRS[@]}"; do for s in "${SKILLS[@]}"; do
 done; done
 echo
 echo "Installed. Close and reopen the app, then say one of these:"
-echo "  Use the muse-ugc-creator skill to make a UGC video for my product."
+echo "  Use the ugc-creator-and-video-editor skill to make a UGC video for my product."
 echo "  Use the short-form-video-editor skill to edit the clips in this folder."
