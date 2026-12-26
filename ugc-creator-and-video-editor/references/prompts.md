@@ -51,6 +51,11 @@ Nano Banana 3. Image 1 = your person. Add the real product photo as image 2 if i
 **Hands only:** swap the first three sentences for:
 > Vertical phone photo looking down at the hands of the person in image 1, [skin tone, sleeve], [doing one step with the product from image 2]. The product matches image 2 exactly.
 
+**In the moment (one hand):** their other hand is holding the phone, so only one can be in shot. Swap the first three sentences for:
+> Vertical phone photo, first-person view from the phone in the other hand of the person in image 1, looking down at [their mug on the worktop / their mug in one hand]. Only ONE hand in the picture, [skin tone, sleeve]. Their face is not in shot.
+
+For the clip, change "Exactly two hands" to "Only one hand is ever in shot". Lay their talking over the top.
+
 ## 7. Any other B-roll, silent clip
 Muse Video 2, 5 seconds. Image 1 = the picture from step 6. Image 2 = your person, or the product photo.
 > One continuous phone shot matching image 1 exactly. [One simple action, start to finish.] They do not speak. Exactly two hands, five fingers each. Real candid phone video, natural motion at normal speed. No music, no captions, no text, no cuts.
@@ -63,7 +68,7 @@ Make a short clip of just that line with prompt 3, using sound from the good par
 | Problem | Fix |
 |---|---|
 | Looks like a stock photo | Use the "too clean" lines in prompt 1 |
-| Looks like a tripod | Phone lower, off-centre, person busy with something |
+| Looks like a tripod | Phone lower, off-centre, person busy with something. In the moment? Switch to one hand or a selfie |
 | Product covers the face | Ask for it smaller, tilted and at chest height |
 | Label bends or changes | Attach the real product photo again and keep the pack nearly still |
 | Things reopen or appear twice | One action, done once. Say "only one [product]" |

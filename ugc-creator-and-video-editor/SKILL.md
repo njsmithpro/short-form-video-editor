@@ -21,9 +21,12 @@ It helps the user build their perfect UGC creator: who they are, how they look a
 Every shot is the person filming themselves, or filming their world. There are only three ways to do that:
 - **Point it out (POV):** what they're looking at. The product in their hand, the mess on the side, the mugs in the sink.
 - **Turn it round (selfie):** at arm's length, talking to it.
-- **Prop it up:** leant on whatever was there, so their hands are free.
+- **Prop it up:** leant on whatever was there, or on a tripod, so their hands are free.
 
-Then ask one more thing: **would they really have filmed this moment?** Nobody sets up a tripod to film themselves crying or in pain. If they're upset or hurting, they talk about it afterwards, or point the phone at the thing that caused it.
+**Count the hands.** If both hands are busy, they're not holding the phone, so they set it up first. Is that how this moment would really happen?
+- **Setting the phone up is fine** when they planned to talk: explaining something, showing a product, a review.
+- **Don't set it up** for anything candid, in the moment or off the cuff. Point the phone at it, or take a selfie. If someone's moaning about their coffee, film down at the coffee in their hand or on the side, and hear them talk over it.
+- **Never set it up** for someone crying or in pain. They'd have had to set up a tripod first, so it looks made up. They talk about it afterwards, or point the phone at the thing that caused it.
 
 ## The steps
 Do them in order. Show the user each result and wait for a yes before moving on.
@@ -89,14 +92,14 @@ Quote the credits for each round first, so the user decides when it's good enoug
 ## Where the phone is
 | Position | How it happens | Example |
 |---|---|---|
-| **Put down** | Leaning on a mug or kettle, low, looking up, a bit crooked. Both hands free, so it's the best one for bringing a product in | `examples/propped.jpg` |
+| **Put down** | Leaning on a mug or kettle, low, looking up, a bit crooked. Both hands free, so it's the best one for explaining something or bringing a product in. Not for in-the-moment stuff | `examples/propped.jpg` |
 | **Selfie** | Arm's length, a bit below the face, off-centre | `examples/selfie.jpg` |
 | **Low walk** | Held at stomach height, pointing up, swaying with their steps | `examples/low-walking.jpg` |
 | **Product in hand** | Back camera, looking down at their own hand | `examples/pov-product.jpg` |
 
 The person in the examples is AI. Use the pictures to copy the camera position only. The user can use their own phone photos instead.
 
-**Never:** face height, dead centre, standing still, staring at the lens. That's a tripod.
+**Never:** face height, dead centre, standing still, staring at the lens. That's what makes a set-up shot look fake.
 
 ## What makes them look real
 1. **They're doing something.** Packing a bag, making tea. The talking happens on top.

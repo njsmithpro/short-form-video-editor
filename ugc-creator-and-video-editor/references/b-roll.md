@@ -53,4 +53,5 @@ Show this to the user and get a yes before making anything:
 - Same person, same clothes, same day. A different room is fine.
 - One simple action per shot. Use each shot once.
 - It still has to pass the one test: could they have filmed it alone, on a phone?
+- Off-the-cuff line? Show what they can see: their coffee on the side, or in one hand while the other holds the phone. Both hands in shot means the phone was set up first.
 - Skip staged shots, like a perfect to-do list on a laptop.
