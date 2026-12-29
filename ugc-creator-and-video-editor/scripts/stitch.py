@@ -8,10 +8,12 @@ plan.json
  shots   [{"clip": "talking.mp4", "say": "first words of the line"},
           {"clip": "broll-mugs.mp4", "say": "I've had three", "in": 0.6, "crop": 1.0, "focus": [0.5, 0.4]}]
          "in" = where to start in a B-roll clip. "crop" = 1 is the full frame, 1.28 is closer. "focus" = what to keep in the middle
- cut     optional, dead air to remove from the talking clip: [[4.1, 4.6]]
+ cut     optional, a pause to remove from the talking clip: [[4.1, 4.6]]. Only allowed where a B-roll shot hides it
+ whole   optional, true to keep the quiet bit before the first word and after the last one
  captions  optional, false for none
  font    optional, path to a .ttf
 
+The talking is one unbroken shot: this script never cuts or zooms it where people can see.
 Guides: 1080x1920. Safe box x 120-888, y 288-1248. Captions sit in one place, centred at y 1190."""
 import sys, json, re, subprocess as sp, difflib, os
 from PIL import Image, ImageDraw, ImageFont
@@ -24,6 +26,14 @@ def probe(f):
     s = json.loads(sp.check_output(['ffprobe', '-v', 'error', '-show_entries', 'stream=codec_type,width,height,r_frame_rate:format=duration', '-of', 'json', f]))
     v = [x for x in s['streams'] if x['codec_type'] == 'video'][0]; a, b = v['r_frame_rate'].split('/')
     return dict(w=v['width'], h=v['height'], fps=int(a) / int(b), dur=float(s['format']['duration']))
+def jumps(f, dur):
+    """Times where the picture skips inside a clip that should be one shot. A guide: watch the clip too."""
+    o = run('ffmpeg', '-hide_banner', '-i', f, '-an', '-vf', "scale=180:-2,tblend=all_mode=difference,signalstats,metadata=print:key=lavfi.signalstats.YAVG:file=-", '-f', 'null', '-')
+    T = [float(x) for x in re.findall(r'pts_time:([\d.]+)', o)]; Y = [float(x) for x in re.findall(r'YAVG=([\d.]+)', o)]; hit = []
+    for i, (t, y) in enumerate(zip(T, Y)):
+        near = sorted(Y[max(0, i - 8):i] + Y[i + 1:i + 9])
+        if near and y > 6 and y > 3 * near[-2] and .1 < t < dur - .1: hit.append(t)
+    return hit
 norm = lambda s: re.sub(r"[^a-z0-9]", '', s.lower().replace('’', "'"))
 
 def timings(base, script):
@@ -53,10 +63,16 @@ def main(plan, out):
     P = json.load(open(plan)); base = P['base']; B = probe(base); fps = B['fps']; fr = lambda t: round(t * fps) / fps
     words = timings(base, P['script'])
     first, last = fr(max(0, words[0][0] - .08)), fr(min(B['dur'], words[-1][1] + .3))
+    if P.get('whole'): first, last = 0.0, fr(B['dur'])
     for (a, b, w), (c, d, x) in zip(words, words[1:]):
         if c - b > .45: print(f'pause {c-b:.2f}s after "{w}" at {b:.2f}s of the talking clip')
+    for s in P['shots']:  # the same file under another name is still the talking clip
+        if os.path.exists(s['clip']) and os.path.samefile(s['clip'], base): s['clip'] = base
+    for a, b in P.get('cut', []):
+        gone = [w for c, d, w in words if min(b, d) - max(a, c) > .5 * max(d - c, .05)]
+        if gone: sys.exit(f'STOP: the cut {a}-{b}s takes out words: {" ".join(gone)}')
     keep, t = [], first
-    for a, b in sorted(P.get('cut', [])): keep.append((t, fr(a))); t = fr(b)
+    for a, b in sorted(P.get('cut', [])): keep.append((t, fr(a))); t = max(t, fr(b))
     keep.append((t, last)); keep = [(a, b) for a, b in keep if b > a]
     def film(t):
         x = 0
@@ -72,15 +88,25 @@ def main(plan, out):
         if hit is None: sys.exit(f'"{s["say"]}" is not in the script after the last shot')
         starts.append(hit); pos = hit + 1
     at = [0.0] + [fr(max(0, W2[i][0] - .04)) for i in starts[1:]] + [total]
+    # the talking has to look like one shot
+    talk = [s for s in P['shots'] if s['clip'] == base]
+    if len({(s.get('crop', 1), tuple(s.get('focus', [.5, .4]))) for s in talk}) > 1: sys.exit('STOP: the talking clip has more than one crop or focus. It would look like a zoom. Give every talking shot the same ones.')
+    seen = lambda x: any(s['clip'] == base and a - 1e-3 <= x <= b + 1e-3 for s, a, b in zip(P['shots'], at, at[1:]))
+    x = 0
+    for (a, b), (c, d) in zip(keep, keep[1:]):
+        x += b - a
+        if seen(x): sys.exit(f'STOP: the cut at {b:.2f}-{c:.2f}s would show as a jump while they are talking. Put a B-roll shot over it, leave the pause in, or film the take again.')
+    for t in jumps(base, B['dur']):
+        if first < t < last and any(a <= t <= b for a, b in keep) and seen(film(t)): print(f'JUMP at {t:.2f}s of {base}: the picture skips while they are on screen. Look at it. If you can see it, film the take again.')
     # picture: one flat list of (clip, in, length, crop, focus)
     parts = []
     for s, a, b in zip(P['shots'], at, at[1:]):
         z, f = s.get('crop', 1), s.get('focus', [.5, .4])
         if s['clip'] == base:
-            x = 0; jump = 0
+            x = 0
             for u, v in keep:
                 p, q = max(a, x), min(b, x + v - u)
-                if q - p > .5 / fps: parts.append((base, u + p - x, q - p, z * (1.1 if jump % 2 else 1), f)); jump += 1  # a small punch-in hides the jump
+                if q - p > .5 / fps: parts.append((base, u + p - x, q - p, z, f))
                 x += v - u
         else:
             i = s.get('in', 0); D = probe(s['clip'])['dur']
@@ -131,6 +157,7 @@ def main(plan, out):
     for i, t in enumerate(ts):
         run('ffmpeg', '-y', '-v', 'error', '-ss', f'{t:.3f}', '-i', out, '-frames:v', 1, f'caps/f{i}.png'); im = Image.open(f'caps/f{i}.png').convert('RGB'); d = ImageDraw.Draw(im)
         d.rectangle(SAFE, outline=(255, 225, 0), width=5); d.text((30, 30), f'{t:.2f}s', font=F, fill='yellow', stroke_width=4, stroke_fill='black'); fs.append(im.resize((216, 384)))
+    if not fs: return print(f'DONE {out}')
     c = 8; sh = Image.new('RGB', (216 * c, 384 * -(-len(fs) // c)))
     for i, im in enumerate(fs): sh.paste(im, (216 * (i % c), 384 * (i // c)))
     sh.save('check.jpg', quality=80); p = probe(out); print(f'DONE {out} {p["dur"]:.2f}s {p["w"]}x{p["h"]} {fps:g}fps. Look at check.jpg: yellow box = safe area')

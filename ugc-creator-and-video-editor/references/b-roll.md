@@ -1,6 +1,8 @@
 # Picking the right B-roll
 
-The talking take is the main track. B-roll is silent and goes over the top while the voice carries on.
+The talking take is one unbroken shot, and it's the ad. B-roll is silent and goes over the top while the voice carries on. **Take all the B-roll away and it should still be a good ad.**
+
+B-roll is mostly what they can see: they turn the phone round and point it at the thing they're on about.
 
 ## 1. Go line by line
 For each line ask: **what would you want to see right now?** If the answer is their face, leave it on the face.
@@ -8,7 +10,7 @@ For each line ask: **what would you want to see right now?** If the answer is th
 | The line is about | Show |
 |---|---|
 | The problem | The problem happening: the mess, the slump, the thing that broke |
-| "So, these" | Product in hand, close up |
+| "So, these" | **Nothing. Stay on them** as they pick it up and hold it. A close-up can come a line or two later |
 | How it works or what's in it | The part, texture or detail being named |
 | Using it | Hands doing it, one simple step |
 | Life with it | An ordinary day through their eyes: the desk, the walk, the kettle |
@@ -40,15 +42,19 @@ Show this to the user and get a yes before making anything:
 
 | Line | On screen | Film or AI | Seconds |
 |---|---|---|---|
-| "Third time I've microwaved this." | Talking take | - | 2 |
-| "It's cold before I sit down." | Mug going back in the microwave | Film | 2 |
-| "So, this." | Product in hand | Film | 2 |
-| "It keeps it hot till lunch." | Looking down at their desk, mug by the keyboard | AI | 3 |
-| "Right, where did I put it?" | Talking take | - | 2 |
+| "I make a coffee, I sit down, somebody wants me. Every single time." | Talking take | - | 5 |
+| "And it's stone cold." | Looking down at an old china mug of cold coffee on the side | Film | 2 |
+| "So, this. It's a steel cup with a lid that locks, and I've had it all week." | Talking take: they pick the steel cup up and hold it | - | 6 |
+| "It lives in my bag now." | Looking down into their bag, steel cup next to the keys | AI | 2 |
+| "Tea at eight, still hot at eleven. Not that I've sat down yet, mind." | Talking take | - | 6 |
+
+That's about 21 seconds with two B-roll shots. A shot stays up until the next one starts, so count the words: people say 2.3 to 2.9 a second, which is about 7 words for a 3 second shot.
 
 ## Rules
-- 3 to 5 shots for a 20 to 30 second video. Keep each one 1.5 to 3 seconds on screen.
-- Start and finish on the face. Never cover the moment they bring the product in.
+- **No set number.** Two or three in 30 seconds at most, one or two in 15 to 20 seconds. None is fine. Only add one if the line is better for seeing it. Keep each one 1.5 to 3 seconds on screen. (A real screen recording can stay longer.)
+- Start and finish on the face. **Never cover the reach, the lift or the first few seconds of them holding the product.**
+- At least 4 seconds of talking between one B-roll shot and the next, so it doesn't feel like it's cutting in and out.
+- If a shot shows a hand, it's their hand: same skin, same sleeve.
 - The shot lands on the word, not after it.
 - Same person, same clothes, same day. A different room is fine.
 - One simple action per shot. Use each shot once.

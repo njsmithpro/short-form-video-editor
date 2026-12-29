@@ -90,7 +90,7 @@ Put your clips in a new folder, open it in the app and paste one of these.
 
 > Use the ugc-creator-and-video-editor skill. Make me a UGC video for [your product]. Start by asking about my avatar. Tell me what it costs before you make anything.
 
-Then, when you have your clips: "Now edit it with the short-form-video-editor skill."
+That skill edits its own ads, so you don't need this one for them. Its talking shot stays in one piece.
 
 ## Asking for changes
 

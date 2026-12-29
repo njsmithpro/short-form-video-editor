@@ -5,7 +5,7 @@ description: Make a realistic AI UGC creator and edit the finished ad. Asks what
 
 # UGC Creator and Video Editor
 
-It helps the user build their perfect UGC creator: who they are, how they look and how they talk. Then it writes how they'd say it, films one phone-style take of them bringing the product into shot, makes the B-roll, then edits it all into a finished ad with captions.
+It helps the user build their perfect UGC creator: who they are, how they look and how they talk. Then it writes how they'd say it, films them in **one unbroken take**, picking the product up as they talk, lays a little B-roll over the top and adds captions.
 
 `<skill>` means the folder that holds this file. All prompts are in `<skill>/references/prompts.md`. Look at the pictures in `<skill>/examples/` before writing any.
 
@@ -15,8 +15,15 @@ It helps the user build their perfect UGC creator: who they are, how they look a
 
 **Stick to the job.** Only use facts about the product that the user gave you. If a line needs one you don't have, ask. Don't add legal or ad policy advice unless they ask for it.
 
+## One shot, start to finish
+**The talking is one continuous shot. It never cuts, jumps or zooms while they're on screen.** This rule makes or breaks the ad.
+- **The phone is already in place in the first frame,** held the whole way or propped the whole way. Nobody walks up to it or reaches for it. If their arm moves the phone, the picture has to move too.
+- **The product is on the side from the start, or just out of shot beside them.** They pick it up once, in that same shot, and you see their face and the product together.
+- **B-roll only goes over the top,** while the voice carries on. When it ends, we're back in the same shot.
+- **Take not right? Film it again.** Never drop in a line filmed on its own. The only join allowed is prompt 8.
+
 ## The one test
-**Could this person have filmed it alone, with one phone?** If someone else had to hold the camera, change the shot.
+**Could this person have filmed it alone, with one phone?** If not, change the shot. UGC is about the person, so nobody else holds the phone. (TikTok Shop videos are different. If you have the `tiktok-shop-videos` add-on, use it on top of this skill.)
 
 Every shot is the person filming themselves, or filming their world. There are only three ways to do that:
 - **Point it out (POV):** what they're looking at. The product in their hand, the mess on the side, the mugs in the sink.
@@ -24,14 +31,19 @@ Every shot is the person filming themselves, or filming their world. There are o
 - **Prop it up:** leant on whatever was there, or on a tripod, so their hands are free.
 
 **Count the hands.** If both hands are busy, they're not holding the phone, so they set it up first. Is that how this moment would really happen?
-- **Setting the phone up is fine** when they planned to talk: explaining something, showing a product, a review.
-- **Don't set it up** for anything candid, in the moment or off the cuff. Point the phone at it, or take a selfie. If someone's moaning about their coffee, film down at the coffee in their hand or on the side, and hear them talk over it.
+- **Setting the phone up is fine** when they planned to talk: explaining something, showing a product, a review, telling the story afterwards.
+- **Don't set it up** for anything candid, in the moment or off the cuff. Point the phone at it, or take a selfie. If someone's moaning about their coffee as it happens, film down at the coffee in their hand or on the side, and hear them talk over it. Telling us about it afterwards, to explain a product, is planned talk, so propping the phone is fine.
 - **Never set it up** for someone crying or in pain. They'd have had to set up a tripod first, so it looks made up. They talk about it afterwards, or point the phone at the thing that caused it.
+
+## One phone position while they talk
+**Pick one position and keep it for all the talking in that ad.** They're just talking to their phone, so they wouldn't say one line in the kitchen, then the next from somewhere else. That's what makes it look made up.
+
+**B-roll can mix it up.** Point it out, turn it round or prop it up, whatever suits the line, with their voice carrying on over it.
 
 ## The steps
 Do them in order. Show the user each result and wait for a yes before moving on.
 
-**1. The avatar.** Ask if they've got one saved. If not, open with the question in "Your avatar" below. Then ask about the product: what is it, have you got a clear photo, what's the one thing to say, and do you have a script?
+**1. The avatar.** Ask if they've got one saved. If not, open with the question in "Your avatar" below. Then ask about the product: what is it, have you got a clear photo, what's the one thing to say, and do you have a script? If they've already said "you choose", pick everything else and tell them what you picked, but still ask for the photo and any product facts you need.
 
 **2. Make the person.** Use the **Person** prompt with their answers.
 - Don't ask for perfect. Ask for a normal phone photo: bad light, uneven skin, messy room.
@@ -42,20 +54,20 @@ Do them in order. Show the user each result and wait for a yes before moving on.
 
 **4. Make the opening picture.** Pick a phone position and use the **Opening picture** prompt. This picture tells Muse where the camera is, so get it right before paying for video. Check hands, fingers, room and angle.
 
-**5. Test for 8 seconds.** Use the first line or two only. Check the face, voice and accent. Keep going until it's them, then save the creator (see "Getting the creator right").
+**5. Test for 8 seconds.** Use the first line or two only, about 20 words. Check the face, voice and accent. Keep going until it's them, then save the creator (see "Getting the creator right").
 
-**6. Make the full take.** Use the **Talking take with product** prompt: one take, up to 30 seconds. They start talking, then reach for the product and bring it into shot.
+**6. Make the full take.** Use the **Talking take with product** prompt: one take, up to 30 seconds. They talk, pick the product up, and keep it in shot while they explain it.
 
-**7. Check it.** Listen to every word against the script. Watch the label, the hands and the product for the whole clip. Fix one bad line with a short new clip, not a whole new take.
+**7. Watch the take on its own, before any editing.** Use "Check the take" below. It has to work as an ad by itself. If it doesn't, film it again: **B-roll and cuts can't save a bad take.** One bad line near the end? See prompt 8.
 
-**8. Plan the B-roll.** Read `<skill>/references/b-roll.md`. Go through the script line by line, pick 3 to 5 shots that suit this product, and show the user the list. Ask which ones they can film themselves on their phone.
+**8. Plan the B-roll.** Read `<skill>/references/b-roll.md`. Go through the script line by line, pick the shots that suit this product, and show the user the list. Two or three in 30 seconds is plenty, and none is fine. Ask which ones they can film themselves on their phone.
 
 **9. Make the B-roll.** Picture first, then a silent 5 second clip. Real footage of the product beats AI footage of it.
 
 **10. Edit it.** Read `<skill>/references/edit.md`. You run `<skill>/scripts/stitch.py`, on Higgsfield's cloud computer or the user's own. The voice runs the whole way through, each B-roll shot goes over its line, and the captions go on in the safe area. Look at the check sheet, fix any caption sitting on a face or a label, then give the user the finished ad.
 
 ## Your avatar
-Always open with this:
+Open with this, unless they've already told you or said "you choose":
 
 > **Do you already know what your avatar looks and sounds like, or do you want me to take you through a few questions?**
 
@@ -83,7 +95,7 @@ This is the main job. Don't rush to the ad. Go round this loop until the user sa
 1. **Avatar.** Get the answers above.
 2. **Face.** Make two pictures. Ask what's off: age, hair, clothes, room, too good-looking? Change that, then write a fresh prompt.
 3. **Voice.** Do the 8 second test. Ask about one thing at a time: the accent, the speed, the mood. Change only that and test again.
-4. **Save them.** Make a folder with their name: `avatar.md` (the answers), `face.jpg`, `voice.mp3` (the sound from the test they liked) and the exact voice line from the prompt that worked.
+4. **Save them.** Make a folder at `avatars/<name>/` in the user's project: `avatar.md` (the answers, plus their hair and clothes), `face.jpg`, `voice.mp3` (the sound from the test they liked) and the exact voice line from the prompt that worked.
 
 **Next time, start from that folder.** Same face, same voice, new script. Ask "use Donna again, or make someone new?" before making anybody.
 
@@ -92,29 +104,48 @@ Quote the credits for each round first, so the user decides when it's good enoug
 ## Where the phone is
 | Position | How it happens | Example |
 |---|---|---|
-| **Put down** | Leaning on a mug or kettle, low, looking up, a bit crooked. Both hands free, so it's the best one for explaining something or bringing a product in. Not for in-the-moment stuff | `examples/propped.jpg` |
-| **Selfie** | Arm's length, a bit below the face, off-centre | `examples/selfie.jpg` |
-| **Low walk** | Held at stomach height, pointing up, swaying with their steps | `examples/low-walking.jpg` |
-| **Product in hand** | Back camera, looking down at their own hand | `examples/pov-product.jpg` |
+| **Put down** | Leaning on some books or the kettle, low, looking up, a bit crooked. Both hands free and in shot. **Use this one unless there's a reason not to.** Not for in-the-moment stuff. | `examples/propped.jpg` (copy the height, but sit them off to one side) |
+| **Selfie** | Arm's length, a bit below the face, off-centre. The picture moves when the arm moves. Only one hand is free | `examples/selfie.jpg` |
+| **Low walk** | Held at stomach height, pointing up, swaying with their steps. They stop walking to pick the product up | `examples/low-walking.jpg` |
+| **Product in hand** | Back camera, looking down at their own hand. B-roll only | `examples/pov-product.jpg` |
 
 The person in the examples is AI. Use the pictures to copy the camera position only. The user can use their own phone photos instead.
 
-**Never:** face height, dead centre, standing still, staring at the lens. That's what makes a set-up shot look fake.
+**Never:** face height, dead centre, square on, stood to attention. That's what makes a set-up shot look fake.
 
 ## What makes them look real
-1. **They're doing something.** Packing a bag, making tea. The talking happens on top.
-2. **They look away.** At what they're talking about, then back to the lens.
-3. **Off-centre, a bit of mess, that day's light.**
+1. **They were in the middle of something.** One small job, finished in the first few seconds. Then their hands are free and they talk to us. No drink or prop held all the way through, or they keep looking at it. (The product is different: once it's picked up, they keep hold of it.)
+2. **They look at us.** Eyes on the lens for most of it, like a video call with a mate. A quick glance at the thing they're on about, then straight back. (On a low walk they look where they're going until they stop.)
+3. **Off-centre, that day's light, their own things around them.** Name the ordinary things ("post on the side, a drying rack") instead of just "messy".
 4. **Enough words.** About 2.3 to 2.9 a second, with sentences running into each other.
 5. **One simple action at a time.** Things get picked up once and stay picked up. Nothing reopens, refills or vanishes.
+6. **Phone propped up? Both hands are free.** No arm running out of the bottom of the picture towards the phone, or it looks like a selfie.
 
 ## How the product arrives
-The product turns up after the problem, not in the first second.
-- They walk off, grab it and bring it back to the phone.
-- It's beside them on the sofa and they pull it into shot.
-- They reach to the side of the worktop and pick it up.
+It can sit on the side from the first frame, but they don't mention it until after the problem. Then, **all in the one shot**:
+1. They reach **beside them**: the worktop, the cushion, the bag.
+2. They lift it once, with one hand, and hold it up by their shoulder, clear of the face and the captions.
+3. **It stays there, nearly still, while they say what it is and why.** Labels bend when a pack moves fast.
 
-Ask for it at chest height, tilted, not covering the face, and nearly still. Labels bend when the pack moves fast.
+**If you never see the person and the product in the same frame, the take has failed.** A close-up of a hand holding it doesn't count. That's B-roll.
+
+**Can't hold it up?** Do it in the same shot another way:
+- **Big (a chair, a hoover):** it's next to them from the start. They turn to it and put a hand on it.
+- **Worn (clothes, jewellery):** they've got it on. They lean back or step back once and show it.
+- **An app, website or service:** nothing to hold, because their phone is filming. They just talk to us, and the B-roll shows it: a real screen recording, or the real result. A screen recording can stay up as long as it needs. Never let AI make the screen.
+
+Never send them off to fetch it (the walk comes out sped up), and never bring it right up to the lens.
+
+## Check the take
+Watch it with no editing. Any "no" means film it again.
+- [ ] It's one shot: no cut, zoom or change of angle
+- [ ] The phone is held the whole way or propped the whole way. No arm reaching for a phone that isn't moving
+- [ ] You see them pick the product up (or turn to it, or show it on them). Skip this and the next one for an app or service
+- [ ] Their face and the product are in the same frame while they explain it
+- [ ] They mostly look at us. More than three or four looks away in 30 seconds is too many
+- [ ] Apart from the product, there's nothing in their hand that they keep looking at
+- [ ] Every word matches the script. The label, hands and size are right all the way through
+- [ ] It would work as an ad with no B-roll at all
 
 ## Scripts
 Written lines sound like ads. Talking wanders, moans and leaves things half said.
@@ -126,8 +157,10 @@ Written lines sound like ads. Talking wanders, moans and leaves things half said
 
 A shape that works: something's annoying them, what they've tried, "so, these", what it is in plain words, one good reason, then a joke or a callback to the start.
 
+- **Test the first line on its own.** Can you tell who it's for and what's wrong? "Nothing ever works." What doesn't? "If your coffee's cold before you've had two sips, watch this" says it straight away.
+- **Same script, different person? Reword it for them.** A gran in Leeds and a lad in London wouldn't moan about cold coffee in the same words.
 - About 35 words for 15 seconds, 70 for 30.
 - **Accent:** comes from the avatar answers.
 - **Tricky names:** spell them how they sound in the prompt, then listen.
 
-**Making more than one?** Change the person, the room, the phone position, what they're doing and how the product arrives. The same set-up looks fake by the third video.
+**Making more than one?** Change the person, the room, the phone position, the small job they've just finished and how the product arrives. The same set-up looks fake by the third video.
